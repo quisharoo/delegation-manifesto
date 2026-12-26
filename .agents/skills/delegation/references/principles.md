@@ -14,7 +14,7 @@ every instruction is an opportunity to examine the system that made it necessary
 ### 3. make correctness cheap
 > what if every contributor could establish whether their change worked within seconds?
 
-the cost of verification influences how frequently we verify, how much we change between checks and how quickly we discover mistakes.<br><br>measure the time between an edit and trustworthy feedback. make relevant checks discoverable, reliable and fast. isolate what can be verified independently. retain the tests that prove the components work together. the cost of obtaining confidence is an architectural concern.<br><br>**revisit if** isolated checks create misplaced confidence. invest in making integration feedback equally accessible.
+the cost of verification influences how frequently we verify, how much we change between checks and how quickly we discover mistakes.<br><br>measure the time between an edit and trustworthy feedback. make the relevant checks reliable, fast and easy to run together locally. isolate what can be verified independently. retain the tests that prove the components work together.<br><br>two checks start together. one takes ten seconds, the other a minute. you cut the first to five seconds. how much sooner can you merge?<br><br>find out what you waited for on an ordinary change and on a slow one. after an improvement, time the whole wait again and show that the same mistakes still get caught.<br><br>**revisit if** isolated checks create misplaced confidence. invest in making integration feedback equally accessible.
 ### 4. make confidence independent of authorship
 > what if you weren't allowed to know who produced a change?
 

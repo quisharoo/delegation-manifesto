@@ -11,6 +11,28 @@ what makes them work:
 - **room to conclude nothing should change.** ask what's ugly but justified; an audit that recommends doing nothing can be the right answer.
 - **a follow-up that names the trap,** like "is this more process?", does as much as the opener.
 
+## @0xrajat
+
+### which check kept us waiting?
+
+> take the last 150 ci runs, or as many as we have. group pull request runs by revision. how long from push until the last required check passed, at the median and the 95th percentile? if the clock starts later, say where. count failed, cancelled and incomplete revisions separately.
+>
+> which check finished last most often? split its time into queueing, setup and execution. what could we remove from the wait? how would that change the cost per merge? if a change is worth trying, set a target, compare real runs before and after, and replay a failure to show the check still catches it.
+
+adapted from [rajat gupta’s 59 ci/cd optimisations](https://x.com/0xRajat/status/2135684988943376757). principles 3 and 4.
+
+here, 31 of 40 pull request revisions from 13–16 december 2026 passed the one required check. the wait from workflow creation to a pass was 14 seconds at the median and 21 seconds at the 95th percentile. the repository checker caught all nine failures. six exceeded the readme length limit, [this one by a single line](https://github.com/quisharoo/delegation-manifesto/actions/runs/49848341420).
+
+could we have found out before pushing? replaying those nine readmes locally against the current rules caught eight failures. the median across all nine runs was 1.77 seconds. the ninth failure depended on a github description that has since changed.
+
+with a current copy of [the shared standard](https://github.com/quisharoo/.github) checked out alongside this repo and `gh` signed in, this checks the generated skill and runs the same repository checker as ci.
+
+```sh
+python3 scripts/sync_principles.py --check && node ../.github/check-repo.mjs .
+```
+
+in [dibs](https://github.com/quisharoo/dibs/pull/531), three test suites already had separate databases and ports. running them together and skipping compiler setup on a cache hit brought one job from [110 seconds](https://github.com/quisharoo/dibs/actions/runs/51841365368) to [80](https://github.com/quisharoo/dibs/actions/runs/51868020548). both runs reported 135 passes. another required job was still running. what did we save on the whole change? two runs can't tell us.
+
 ## @poteto
 
 ### ambitious targets
